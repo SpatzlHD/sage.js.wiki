@@ -1,1 +1,1 @@
-# If you have any questions or whant to report a bug please open an [issue](https://github.com/SpatzlHD/sage.js/issues) 
+**If you have any questions or whant to report a bug please open an [issue](https://github.com/SpatzlHD/sage.js/issues) **
