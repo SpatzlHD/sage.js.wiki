@@ -3,7 +3,7 @@ _`api` is the declaration of the constructor so modify it with your own declarat
 
 ***
 
-## .getContent()
+### getContent()
 **Get content optionally filtered by locale**
 ```js
 const content = await api.getContent()
@@ -17,4 +17,29 @@ const localeizedContent = await api.getContent()
 to only get the content with localized names. If you want to get all content again youst do
 ```js
 api.locale = false
-``` 
+```
+
+***
+
+## Match endpoints
+_Please note that all match endpoints can **only** be used wit a production API key_
+### getByID()
+**required parameter:** _matchID_ - The ID of the Match you want to get
+```js
+const matchData = await api.match.getByID("matchID")
+```
+
+### getListbyPuuid()
+**required parameter:** _puuid_ - The PUUID of the Player you want to get the Matchlist from
+```js
+const matchList = await api.match.getListbyPuuid("puuid")
+```
+
+### getbyQueueID()
+_**Note:**_
+_Returns a list of match ids that have completed in the last 10 minutes for live regions and 12 hours for the esports routing value. NA/LATAM/BR share a match history deployment. As such, recent matches will return a combined list of matches from those three regions. Requests are load balanced so you may see some inconsistencies as matches are added/removed from the list._
+
+**required parameter:** _queueID_ - You can use the Build in Queue object of the libary to provide a valid queueID
+```js
+const recentMatches = await getbyQueueID(Queue.competetive)
+```
