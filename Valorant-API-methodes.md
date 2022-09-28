@@ -41,5 +41,17 @@ _Returns a list of match ids that have completed in the last 10 minutes for live
 
 **required parameter:** _queueID_ - You can use the Build in Queue object of the libary to provide a valid queueID
 ```js
-const recentMatches = await getbyQueueID(Queue.competetive)
+const recentMatches = await api.match.getbyQueueID(Queue.competetive)
+```
+
+***
+
+### getCompetitiveLeaderboard()
+**required parameter:** _actID_ - The ID of the Act you want to get the Leaderboard from (You can get the Act ID from the Content Endpoint). *Please note the current Act is not available in the Leaderboard Endpoint*
+
+**optional paramters:**
+* _size_ - The size of the Leaderboard you want to get (Defaults to 200. Valid values: 1 to 200.)
+* _startIndex_ - The start index of the Leaderboard you want to get (Defaults to 0.)
+```js
+const leaderbord = await api.getCompetitiveLeaderboard("actID")
 ```
